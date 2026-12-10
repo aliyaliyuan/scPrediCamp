@@ -1,13 +1,6 @@
-# Verification: the lessons against the real pipeline
+# Validation
 
-Every live lesson runs a short Python port of a pipeline step in your browser. To check that the
-ports teach the same thing the real pipeline does, the real scripts were run on the same sample
-data, and each stage was compared with the lesson code.
-
-- **Date:** 10 December 2026
-- **Code version:** scPrediCamp commit `b6ae83a`
-- **Where:** the lab server that ran the full liver analysis
-- **Result:** 9 checks passed, 1 warning, 0 failed
+The pipeline was run end-to-end on the sample data.
 
 ## What was compared
 
