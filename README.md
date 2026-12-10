@@ -45,7 +45,8 @@ CDN; set `VITE_PYODIDE_BASE` at build time to use another copy).
 | `public/py/preprocess_lite.py` | pseudobulk, reading Enformer `.h5` features, ctPred training table (lessons 2 and 3) |
 | `public/scripts/pseudobulk_from_h5ad.py` | full-scale script: `.h5ad` atlas to one donor-by-gene table per cell type |
 | `public/py/spredixcan_lite.py` | S-PrediXcan association in ~60 lines of pandas (lesson 6) |
-| `public/py/postprocess_lite.py` | combine/filter, cis/trans labels and BH FDR (lessons 7 and 8) |
+| `public/py/postprocess_lite.py` | combine/filter, cis/trans labels and per-cell-type BH FDR (lessons 7 and 8) |
+| `scripts/verify_pipeline.sh` | runs the real pipeline on the sample data and checks every lesson against it |
 | `public/sample_data/` | small real sample: 36 genes around three loci, 3 cell types, 2 proteins |
 | `scripts/make_sample_data.py` | cuts `public/sample_data/` from the full inputs |
 | `scripts/make_part1_sample.py` | cuts the atlas, Geuvadis and feature-table samples (needs anndata, h5py) |
@@ -71,6 +72,12 @@ The atlas is the Human Liver Cell Atlas on CELLxGENE:
 https://cellxgene.cziscience.com/collections/059202e1-1f1b-483f-9151-f3a25a380c39
 
 `python scripts/check_lite.py` confirms the in-browser code reproduces the z-scores in `expected/`.
+
+`bash scripts/verify_pipeline.sh` (add `--atlas` to include the full-atlas pseudobulk) runs the real
+pipeline scripts on the sample data on the lab server: `ctPred_preprocess.py`, the trained ctPred
+models on the sample `.h5` files, MetaXcan S-PrediXcan, `02format_output.R` and `03mapping.R`. It
+then compares each stage with the lesson code and prints PASS / WARN / FAIL per stage
+(`scripts/verify_compare.py`). Paths default to the lab server and can be overridden with env vars.
 
 Pyodide is loaded from the jsDelivr CDN. To serve your own copy, build with
 `VITE_PYODIDE_BASE=./pyodide/` and put the Pyodide files in `dist/pyodide/`.

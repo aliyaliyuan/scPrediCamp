@@ -10,11 +10,11 @@ everything = pp.load_outputs(OUT_BASE)
 genes = pd.read_csv(MAPPED_GENES, sep="\\t")
 proteins = pd.read_csv(MAPPED_PROTEINS, sep="\\t")
 
-# cis: the gene starts within 1 Mb of the protein's own gene. Otherwise trans.
+# cis: the gene is the protein's own gene, or starts within 1 Mb of it. Otherwise trans.
 annotated = pp.annotate(everything, genes, proteins, window=1_000_000)
 
-# Correct for the number of tests across all results
-annotated["qvalue"] = pp.bh_fdr(annotated["pvalue"])
+# Correct for the number of tests, separately within each cell type
+annotated["qvalue"] = pp.fdr_by_cell_type(annotated)
 significant = annotated[annotated["qvalue"] < 0.05]
 
 print(significant.groupby(["cds_name", "acting"]).size())
@@ -67,7 +67,7 @@ export default function Lesson8(props) {
         <dt>Output</dt><dd>One table of FDR-significant associations, each labelled cis or trans</dd>
       </dl>
       <dl className="terms">
-        <dt>cis, same</dt><dd>The gene is the one that encodes the protein. The most direct kind of evidence.</dd>
+        <dt>cis, same</dt><dd>The gene is the one that encodes the protein (matched by Ensembl ID). The most direct kind of evidence.</dd>
         <dt>cis, different</dt><dd>A neighbouring gene within 1 Mb. Often it shares the same nearby variants.</dd>
         <dt>trans</dt><dd>A gene elsewhere in the genome. It may regulate the protein from a distance.</dd>
       </dl>
@@ -77,8 +77,11 @@ export default function Lesson8(props) {
         <li>Try <code>window=250_000</code> and see which cis genes become trans.</li>
       </ol>
       <p className="fine">
-        The pipeline uses Storey q-values from the R <code>qvalue</code> package. This lesson uses
-        Benjamini-Hochberg FDR, which is simpler and slightly stricter. Positions are GRCh38.
+        FDR is corrected within each cell type, so adding a cell type later does not change the
+        others. The pipeline uses Storey q-values from the R <code>qvalue</code> package; this lesson
+        uses Benjamini-Hochberg. The two differ by one factor per cell type, π0 (the estimated share
+        of tests with no real effect): q = π0 × BH. BH assumes π0 = 1, so it is a little stricter.
+        Positions are GRCh38.
       </p>
     </LiveLesson>
   )

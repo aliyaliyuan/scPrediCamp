@@ -2,8 +2,8 @@
 
 combine()   <- spredixcan/02format_output.R   merge one cell type's outputs, filter by p-value
 annotate()  <- spredixcan/03mapping.R         add gene/protein positions, label cis and trans
-bh_fdr()    Benjamini-Hochberg FDR (03mapping.R uses Storey q-values from the R qvalue package;
-            BH is the simpler, slightly stricter relative)
+fdr_by_cell_type()  Benjamini-Hochberg FDR within each cell type (03mapping.R uses Storey
+            q-values from the R qvalue package, which equal BH x pi0; see the function)
 """
 import glob
 import os
@@ -62,24 +62,49 @@ def load_outputs(out_base):
 
 
 def annotate(results, mapped_genes, mapped_proteins, window=1_000_000):
-    """Label each gene-protein association.
+    """Label each gene-protein association, as 03mapping.R does.
 
-    cis   = the gene starts within `window` bases of the gene that encodes the protein
-            ("same" if it is that gene, "different" if it is a neighbour)
-    trans = anything else
+    cis   = the gene is one of the genes that encode the protein ("same", matched by
+            Ensembl ID), or starts within `window` bases of one ("different")
+    trans = anything else; left blank when a position is unknown
+    A protein encoded by several genes (e.g. IL12A_IL12B) counts as cis if the gene is near
+    ANY of them; the positions reported are those of the matching or nearest protein gene.
     """
     genes = mapped_genes.rename(columns={"chromosome_name": "gene_chr", "transcription_start_site": "gene_tss",
                                          "transcript_end": "gene_stop"})[["ensembl_gene_id", "gene_chr", "gene_tss", "gene_stop"]]
     prot = mapped_proteins.rename(columns={"OlinkID": "olink_id", "UniProt": "uniprot", "Assay": "cds_name",
-                                           "chr": "protein_chr", "gene_start": "protein_tss", "gene_end": "protein_stop"})
-    t = results.merge(genes, on="ensembl_gene_id", how="left").merge(
-        prot[["olink_id", "uniprot", "cds_name", "protein_chr", "protein_tss", "protein_stop"]], on="olink_id", how="left")
-    cis = (t["gene_chr"].astype(str) == t["protein_chr"].astype(str)) & ((t["gene_tss"] - t["protein_tss"]).abs() <= window)
-    t["acting"] = np.where(cis, "cis", "trans")
-    t["cis_category"] = np.where(~cis, None, np.where(t["gene_name"] == t["cds_name"], "same", "different"))
-    return t[["olink_id", "uniprot", "ensembl_gene_id", "gene_name", "cds_name", "gene_chr", "protein_chr", "gene_tss",
-              "protein_tss", "zscore", "effect_size", "pvalue", "cell_type", "acting", "cis_category"]].rename(
-        columns={"ensembl_gene_id": "ensembl_id"})
+                                           "ensembl_id": "protein_ensembl_id", "chr": "protein_chr",
+                                           "gene_start": "protein_tss", "gene_end": "protein_stop"})
+    prot = prot[["olink_id", "uniprot", "cds_name", "protein_ensembl_id", "protein_chr", "protein_tss", "protein_stop"]].drop_duplicates()
+    # chromosomes as text before merging: a gene without coordinates would otherwise turn 3 into 3.0
+    genes = genes.assign(gene_chr=genes["gene_chr"].astype(str))
+    prot = prot.assign(protein_chr=prot["protein_chr"].astype(str))
+    t = results.reset_index(drop=True).rename_axis("rid").reset_index()
+    t = t.merge(genes, on="ensembl_gene_id", how="left")
+    # one row per (test, coding gene of the protein); score each, keep the best per test
+    t = t.merge(prot, on="olink_id", how="left")
+    same_chr = t["gene_chr"].notna() & t["protein_chr"].notna() & (t["gene_chr"] == t["protein_chr"])
+    t["same"] = t["protein_ensembl_id"].notna() & (t["ensembl_gene_id"] == t["protein_ensembl_id"])
+    t["dist"] = (t["gene_tss"] - t["protein_tss"]).abs().where(same_chr)
+    t["near"] = t["dist"].notna() & (t["dist"] <= window)
+    t = t.sort_values(["rid", "same", "near", "dist"], ascending=[True, False, False, True], na_position="last")
+    t = t.drop_duplicates("rid").sort_values("rid")
+    cis = t["same"] | t["near"]
+    known = t["gene_chr"].notna() & t["protein_chr"].notna()
+    t["acting"] = np.where(cis, "cis", np.where(known, "trans", None))
+    t["cis_category"] = np.where(cis, np.where(t["same"], "same", "different"), None)
+    return t[["olink_id", "uniprot", "ensembl_gene_id", "gene_name", "cds_name", "protein_ensembl_id", "gene_chr",
+              "protein_chr", "gene_tss", "protein_tss", "gene_stop", "protein_stop", "zscore", "effect_size",
+              "pvalue", "cell_type", "acting", "cis_category"]].rename(columns={"ensembl_gene_id": "ensembl_id"}).reset_index(drop=True)
+
+
+def fdr_by_cell_type(table):
+    """BH FDR computed separately within each cell type, as 03mapping.R does with q-values.
+
+    03mapping.R's Storey q-value equals this BH value times pi0, the estimated share of
+    tests with no real effect (pi0 <= 1), so the pipeline's q-values are never larger.
+    """
+    return table.groupby("cell_type")["pvalue"].transform(lambda p: pd.Series(bh_fdr(p), index=p.index))
 
 
 def bh_fdr(pvalues):
