@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Helix from './Helix.jsx'
 import Course from './Course.jsx'
+import Verification from './Verification.jsx'
 import { BUILT } from './built.js'
 import { LESSONS } from './lessons.js'
 import { useProgress } from './progress.js'
@@ -45,6 +46,14 @@ export default function App() {
       <>
         <TopBar done={done} showAll />
         <Lesson key={n} lesson={LESSONS.find((l) => l.n === n)} onComplete={() => complete(n)} />
+      </>
+    )
+  }
+  if (hash === 'verification') {
+    return (
+      <>
+        <TopBar done={done} showAll />
+        <Verification />
       </>
     )
   }
