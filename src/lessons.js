@@ -25,3 +25,6 @@ export const ATLAS_URL = 'https://cellxgene.cziscience.com/collections/059202e1-
 
 // The scripts-only version of the pipeline.
 export const PIPELINE_URL = 'https://github.com/aliyaliyuan/PlasmaXcan'
+
+// The original scPrediXcan code (Im lab).
+export const ORIGINAL_URL = 'https://github.com/hakyimlab/scPrediXcan/tree/master'
