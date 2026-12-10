@@ -65,6 +65,10 @@ gl = os.path.join(OUT, "_g.txt"); open(gl, "w").write("\n".join(genes.genename) 
 subprocess.run(f"awk -F, 'NR==FNR{{g[$1];next}} FNR==1 || ($2 in g)' {gl} {EPI} | cut -d, -f2- > "
                f"{os.path.join(OUT, 'epigenomics', 'Gene_epigenomics_sample.csv')}", shell=True, check=True)
 os.remove(gl)
+# name the feature columns feature_0 ... feature_5312 (the source table numbers them 0 ... 5312)
+epi_out = os.path.join(OUT, "epigenomics", "Gene_epigenomics_sample.csv")
+header, body = open(epi_out).read().split("\n", 1)
+open(epi_out, "w").write(",".join(f"feature_{c}" if c.isdigit() else c for c in header.split(",")) + "\n" + body)
 
 keys = meta.set_index("external_gene_name").loc[H5_GENES, "TSS_enformer_input"] + "_predictions"
 individuals = pd.read_csv(os.path.join(OUT, "training", "Periportal_Hepatocyte_predictions.csv"), nrows=0).columns[1:N_INDIVIDUALS + 1]

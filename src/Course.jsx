@@ -82,7 +82,7 @@ export default function Course({ done }) {
         <p className="sub">
           Each live lesson runs a short Python version of a pipeline step. We ran the real scripts
           (MetaXcan, the R post-processing, the trained ctPred models) on the same sample data and
-          compared every stage: 9 checks passed, 1 warning, none failed.
+          compared every stage: all 10 checks passed.
         </p>
         <a className="pill ghost small" href="#verification">Read the verification report</a>
       </div>

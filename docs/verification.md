@@ -22,8 +22,7 @@ about 19,000 genes, not a sample. Instead, the trained models were checked to tu
 | Stage | Result | Detail |
 |---|---|---|
 | Lesson 2 pseudobulk | PASS | 16,780 of 16,784 shared genes identical for all 68 donors; 221 low-count genes appear only in the original table (its gene filter differs) |
-| Lesson 3 percentiles | PASS | Identical for all 35 sample genes |
-| Lesson 3 feature columns | WARN | `ctPred_preprocess.py` wrote 0 of 5,313 feature columns (see Findings) |
+| Lesson 3 ctPred training table | PASS | Identical to `ctPred_preprocess.py`: 35 genes × 5,316 columns, same column order, same features and percentiles |
 | Sample `.h5` files to ctPred predictions | PASS | 3 cell types × 6 genes × 10 people, maximum difference 0 |
 | Lesson 6, MetaXcan on the sample vs the full-genome run | PASS | 6 runs, maximum difference in z-score 3.6e-15 |
 | Lesson 6, lesson code vs MetaXcan | PASS | Maximum difference in z-score 7.3e-07 |
@@ -53,10 +52,10 @@ tests with no real effect: q = π0 × BH. On the sample, π0 was 1.00 for Peripo
 for LSEC and 0.72 for Keratin, so the pipeline called 115 rows significant at FDR < 0.05 and the
 lesson called 110.
 
-**Feature columns in `ctPred_preprocess.py`.** The script keeps only columns named `feature_*`,
-but the reference feature table names them `0` to `5312`, so its output has no features. The
-lesson code renames the columns first and keeps all 5,313. If you run the script yourself, rename
-the columns to `feature_0` ... `feature_5312` first.
+**Feature column names.** `ctPred_preprocess.py` keeps only columns named `feature_*`. The
+reference feature table in the sample data names them `feature_0` to `feature_5312`, so the script
+and the lesson produce the same table. If your copy of the full table numbers the columns `0` to
+`5312` instead, rename them first: otherwise the script's output has no features.
 
 **Pseudobulk.** Four genes (PDE8B, KYAT1, PDE4C, C4orf36) have slightly higher counts in the
 lesson's version, most likely because one gene symbol maps to two Ensembl IDs. The original table

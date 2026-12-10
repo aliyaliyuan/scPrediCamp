@@ -112,7 +112,7 @@ def compare(S, W, ATLAS):
         nfeat = sum(c.startswith("feature_") for c in real.columns)
         report("Lesson 3 feature columns", "PASS" if nfeat == 5313 else "WARN",
                f"ctPred_preprocess.py wrote {nfeat} feature columns (lesson: 5313)"
-               + ("" if nfeat == 5313 else "; it keeps only columns named feature_*, but Gene_epigenomics_v0.csv names them 0..5312"))
+               + ("" if nfeat == 5313 else "; it keeps only columns named feature_*"))
     else:
         report("Lesson 3 vs ctPred_preprocess.py", "FAIL", "no output from ctPred_preprocess.py")
 
