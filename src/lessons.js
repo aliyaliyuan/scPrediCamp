@@ -15,7 +15,7 @@ export const LESSONS = [
 
 export const PARTS = [
   { n: 1, title: 'Part 1. Build cell-type models', sub: 'Single-cell counts become a model that predicts expression from DNA sequence.' },
-  { n: 2, title: 'Part 2. Run and interpret a TWAS', sub: 'GWAS summary statistics become gene-level associations for each cell type.' },
+  { n: 2, title: 'Part 2. Run and interpret a TWAS', sub: "GWAS summary statistics become gene-level associations for each cell type. The NEXTFLOW cell-type-specific models can be used with any GWAS summary statistics to identify candidate causal genes. For example, you could look at the genes significantly associated with Parkinson's Disease GWAS summary statistics for B cells." },
 ]
 
 export const MODE_LABEL = { live: 'Live', replay: 'Replay', read: 'Read' }
