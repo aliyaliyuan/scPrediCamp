@@ -19,6 +19,9 @@ export const fmtP = (p) => (p == null ? '' : p === 0 ? '< 1e-300' : p < 0.001 ? 
    scripts     [{ label, url }]   full pipeline scripts shown under the reading pane
    isHit       (row, rows) => bool   rows to highlight
    checkpoint  (rows) => { question, answer, right, hint }
+   extras      names of other Python DataFrames to send back, for example ['snps']
+   plot        (rows, extras) => JSX drawn above the results table
+   replay      JSX for a recorded run, shown above the code
    children    the reading pane
 */
 function ScriptViewer({ label, url }) {
@@ -36,7 +39,7 @@ function ScriptViewer({ label, url }) {
   )
 }
 
-export default function LiveLesson({ lesson, starter, selectors, prepare, columns: columnsProp, isHit, checkpoint, scripts, onComplete, children }) {
+export default function LiveLesson({ lesson, starter, selectors, prepare, columns: columnsProp, isHit, checkpoint, scripts, extras: extraNames, plot, replay, onComplete, children }) {
   const [manifest, setManifest] = useState(null)
   const [choice, setChoice] = useState({})
   const [code, setCode] = useState(starter)
@@ -44,6 +47,7 @@ export default function LiveLesson({ lesson, starter, selectors, prepare, column
   const [status, setStatus] = useState('Not run yet')
   const [busy, setBusy] = useState(false)
   const [rows, setRows] = useState(null)
+  const [extras, setExtras] = useState({})
   const [outName, setOutName] = useState('')
   const [answer, setAnswer] = useState('')
   const [verdict, setVerdict] = useState(null)
@@ -93,7 +97,13 @@ export default function LiveLesson({ lesson, starter, selectors, prepare, column
       )
       const out = JSON.parse(json)
       if (!out) throw new Error('Your code finished, but it did not create a table called `results`.')
-      setRows(out); setOutName(job.outName)
+      const ex = {}
+      for (const name of extraNames || []) {
+        py.globals.set('_name', name)
+        ex[name] = JSON.parse(py.runPython(
+          'import json; _v = globals().get(_name); json.dumps(_v.astype(object).where(_v.notna(), None).to_dict("records") if _v is not None else None)'))
+      }
+      setExtras(ex); setRows(out); setOutName(job.outName)
       say(`\nFinished. ${out.length} rows in results.`)
       setStatus('Finished')
     } catch (e) {
@@ -127,6 +137,7 @@ export default function LiveLesson({ lesson, starter, selectors, prepare, column
         </div>
 
         <div className="do-pane">
+          {replay}
           <div className="box">
             <div className="box-head"><span>Code</span><span className="mode live">Live</span></div>
             <div className="controls">
@@ -153,6 +164,8 @@ export default function LiveLesson({ lesson, starter, selectors, prepare, column
             <div className="box-head"><span>Output</span><span role="status">{status}</span></div>
             <pre className="log" ref={logRef}>{log}</pre>
           </div>
+
+          {rows && plot && plot(rows, extras)}
 
           {rows && (
             <div className="box">

@@ -216,3 +216,28 @@ th.text, td.text { text-align: left; }
 .md-table td, .md-table th { white-space: normal; min-width: 7rem; vertical-align: top; }
 .md-table td:first-child { color: var(--fg); }
 .verified { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+
+/* replays and charts inside live lessons (lessons 4, 5, 9) */
+.replay-chart { padding: .8rem .9rem .4rem; display: flex; flex-direction: column; gap: .4rem; }
+.readout { font-size: .85rem; color: var(--muted); min-height: 1.4em; margin: 0; }
+.readout b { font-weight: 400; color: var(--fg); font-variant-numeric: tabular-nums; }
+.svgchart { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+.svgchart .gridline { stroke: var(--line); stroke-width: 1; }
+.svgchart .crosshair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.svgchart .axl { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+.svgchart .axl.stage { fill: var(--soft); }
+.svgchart .dlab { fill: var(--soft); font-size: 11px; font-family: var(--font); }
+.svgchart .glab { fill: var(--soft); font-size: 10px; font-family: var(--font); }
+.svgchart .glab.sig { fill: var(--cyan); }
+.legend-inline { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin: 0; }
+.legend-inline span { display: inline-flex; align-items: center; gap: .4rem; }
+.sw { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.sw.dash { height: 0; border-top: 2px dashed; background: none; }
+.sw.dot { width: 8px; height: 8px; border-radius: 50%; }
+.log.short { min-height: 6rem; max-height: 11rem; border-top: 1px solid var(--line); }
+.pad { padding: .8rem .9rem; }
+.box .stats { border-top: 1px solid var(--line); }
+.box .stat b { font-size: 1.5rem; }
+.controls .fine { font-size: .8rem; color: var(--muted); align-self: center; }
+.recorded { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
+.recorded .stat b { font-size: 1.5rem; }

@@ -12,6 +12,8 @@ The pipeline was run end-to-end on the sample data.
 | 6. S-PrediXcan | `spredixcan_lite.py` | MetaXcan `SPrediXcan.py` through `01run_predixcan.py`, and the original full-genome run |
 | 7. Combine and filter | `postprocess_lite.combine` | `02format_output.R` |
 | 8. cis and trans | `postprocess_lite.annotate`, `fdr_by_cell_type` | `03mapping.R`, on the sample and on a made-up protein encoded by two genes (IL-12) |
+| 4 and 5. ctPred in the browser | `ctpred_lite.predict` (numpy, weights exported from the `.pt` files) | PyTorch `predict_h5.py` predictions recorded for the same 10 people |
+| 9. Regional plot | Lesson 9 code | The S-PrediXcan outputs and gene positions used in lessons 6 to 8 (no new statistics) |
 
 Lessons 4 and 5 (training ctPred and fitting SNP models) were not rerun: training needs all of
 about 19,000 genes, not a sample. Instead, the trained models were checked to turn the sample
@@ -29,7 +31,21 @@ about 19,000 genes, not a sample. Instead, the trained models were checked to tu
 | Lesson 7 vs `02format_output.R` | PASS | Same rows, columns and values for all 3 cell types |
 | Lesson 8 labels, sample | PASS | 216 gene-protein tests; cis/trans, cis category and matched protein gene identical |
 | Lesson 8 labels, IL-12 two-gene test | PASS | 307 gene-protein tests; identical |
+| Lessons 4 and 5, numpy ctPred vs PyTorch | PASS | 3 cell types × 6 genes × 10 people, maximum difference 7.6e-06 (float32 rounding) |
 | Lesson 8 FDR | PASS | The pipeline's q-value equals the lesson's BH value × π0 exactly, within each cell type |
+
+## Recorded runs in lessons 4 and 5
+
+The replays are not simulations. Each comes from a file written from a real run:
+
+| Replay | Source | Script that wrote it |
+|---|---|---|
+| Lesson 4 training curve | A CPU training run of the `ctPred_utils.py` training loop on `processed_IbG_pseudobulk_Activated_Monocytes.csv` (6,453 genes, 100 epochs, 36 s). Test chromosomes: Pearson r 0.865 | `scripts/record_ctpred_training.py` |
+| Lesson 4 genome-wide scores | The ATLAS Periportal Hepatocyte, LSEC and Keratin models on every gene's reference features, ranked against mean pseudobulk counts. Test-chromosome Spearman 0.63, 0.75, 0.68 | `scripts/evaluate_ctpred_reference.py` |
+| Lesson 5 Nextflow timeline | Nextflow's own `pipeline_info/trace.txt` for the ATLAS PredictDb runs of the same three cell types | `scripts/export_nextflow_trace.py` |
+
+The recorded training run is a demonstration on the one example training table in the ATLAS
+folder. The liver models used everywhere else were trained earlier, outside this folder.
 
 ## Spot check
 
