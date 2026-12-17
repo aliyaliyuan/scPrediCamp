@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react'
  to the screen height and anchored to the right edge. Holds still for reduced-motion users.
 */
 
-const BLUE = '#0e4884'
+const BLUE = '#5fe3e9' // the cyan of "Camp"; the whole layer is faded in CSS (.helix opacity)
 const CX = 1690          // centre line, design px
 const RADIUS = 172       // half the longest rung
 const BALL = 34          // ball radius
