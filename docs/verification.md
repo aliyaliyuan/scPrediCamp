@@ -1,6 +1,6 @@
 # Validation
 
-The pipeline was run end-to-end on the sample data.
+The pipeline was run end-to-end on the sample data used in scPrediCamp.
 
 ## What was compared
 
