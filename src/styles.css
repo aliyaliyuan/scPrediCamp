@@ -34,21 +34,19 @@ button, select, input, textarea { font: inherit; }
 .link { background: none; border: 0; color: var(--cyan); cursor: pointer; padding: .35em 0; font-size: .85rem; text-decoration: underline; }
 .link:disabled { color: var(--muted); cursor: default; text-decoration: none; }
 
-/* welcome */
+/* welcome (after the mm.mov mockup) */
 .welcome { position: relative; min-height: 100%; overflow: hidden; display: flex; align-items: center; }
 .helix { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: block; }
-.welcome-copy { position: relative; display: flex; align-items: center; gap: clamp(1rem, 3.6vw, 4.5rem); margin-left: 4.2vw; margin-top: 4vh; }
-.mascot { width: clamp(110px, 17.8vw, 340px); height: auto; flex: none; }
-.welcome-text { display: flex; flex-direction: column; align-items: center; gap: clamp(1.2rem, 4.5vh, 3rem); margin-top: clamp(4rem, 15vh, 10rem); }
-.welcome-text h1 { font-family: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-weight: 400; font-size: clamp(2.6rem, 7.6vw, 9.5rem); line-height: 1; letter-spacing: .01em; color: var(--fg); text-shadow: 0 0 24px #000, 0 0 8px #000; }
+.welcome-copy { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(.6rem, 2vh, 1.4rem); width: 78%; }
+.mascot { width: clamp(120px, 21vw, 420px); height: auto; margin-left: 4%; }
+.welcome-text { display: flex; flex-direction: column; align-items: center; gap: clamp(1.2rem, 5vh, 3.2rem); }
+.welcome-text h1 { font-family: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-weight: 400; font-size: clamp(2.8rem, 10.4vw, 12.5rem); line-height: 1; letter-spacing: .01em; color: var(--fg); }
 .welcome-text h1 b { font-weight: 700; color: var(--cyan); }
-.begin { display: inline-block; background: #4e8080; color: var(--fg); font-weight: 700; text-decoration: none; border-radius: 999px; font-size: clamp(1.1rem, 2.4vw, 2.3rem); padding: .55em 2.6em; }
+.begin { display: inline-block; background: #417273; color: var(--fg); font-weight: 700; text-decoration: none; border-radius: 999px; font-size: clamp(1.1rem, 3vw, 3.2rem); padding: .4em 1.9em; }
 .begin:hover { background: var(--cyan); color: #000; }
 @media (max-width: 700px) {
-  .welcome { align-items: flex-end; }
+  .welcome-copy { width: 100%; padding-inline: 12px; }
   .helix { opacity: .35; }
-  .welcome-copy { flex-direction: column; margin: 0 auto 14vh; gap: 1rem; }
-  .welcome-text { margin-top: 0; }
 }
 
 /* top bar */

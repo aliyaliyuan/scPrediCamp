@@ -41,7 +41,7 @@ CDN; set `VITE_PYODIDE_BASE` at build time to use another copy).
 | `src/lessons/Lesson4.jsx` | Train ctPred: replay of a recorded training run, then a trained liver model run in the browser |
 | `src/lessons/Lesson5.jsx` | Turn predictions into TWAS models: replay of the Nextflow run, `predict_h5.py` in the browser, the model `.db` |
 | `public/brand/` | logo (top bar), mascot (welcome page) and favicon, cut from the logo artwork |
-| `src/Helix.jsx` | the turning double helix on the welcome page (canvas; holds still if the visitor asks for reduced motion) |
+| `src/Helix.jsx` | the turning ball-and-stick DNA ladder on the welcome page (canvas; holds still if the visitor asks for reduced motion) |
 | `src/Replay.jsx` | replay players for recorded runs (training curve, Nextflow timeline) |
 | `src/lessons/Lesson6.jsx` | Run S-PrediXcan for one protein and one cell type |
 | `src/lessons/Lesson7.jsx` | Combine and filter results (port of `02format_output.R`) |
