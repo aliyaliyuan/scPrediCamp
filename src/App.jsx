@@ -23,7 +23,7 @@ function TopBar({ done, showAll }) {
   return (
     <header className="bar">
       <div className="wrap">
-        <a className="brand" href="#welcome">sc<b>PrediXcan</b></a>
+        <a className="brand" href="#welcome"><img src="brand/logo.png" alt="scPrediCamp" width="185" height="40" /></a>
         <div className="progress">
           <span>{count} of {LESSONS.length} lessons</span>
           <div className="track"><i style={{ width: `${(count / LESSONS.length) * 100}%` }} /></div>
@@ -69,8 +69,11 @@ export default function App() {
     <section className="welcome">
       <Helix />
       <div className="welcome-copy">
-        <h1>Welcome to scPrediCamp</h1>
-        <a className="pill" href="#course">Click to begin</a>
+        <img className="mascot" src="brand/mascot.png" alt="" width="361" height="285" />
+        <div className="welcome-text">
+          <h1>scPredi<b>Camp</b></h1>
+          <a className="begin" href="#course">Click to begin</a>
+        </div>
       </div>
     </section>
   )
