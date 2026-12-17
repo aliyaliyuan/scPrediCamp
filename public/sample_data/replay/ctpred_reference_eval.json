@@ -1,0 +1,44 @@
+{
+ "Periportal_Hepatocyte": {
+  "test": {
+   "genes": 2130,
+   "spearman": 0.628
+  },
+  "train": {
+   "genes": 12525,
+   "spearman": 0.639
+  },
+  "valid": {
+   "genes": 2350,
+   "spearman": 0.634
+  }
+ },
+ "LSEC": {
+  "test": {
+   "genes": 2130,
+   "spearman": 0.747
+  },
+  "train": {
+   "genes": 12525,
+   "spearman": 0.743
+  },
+  "valid": {
+   "genes": 2350,
+   "spearman": 0.73
+  }
+ },
+ "Keratin": {
+  "test": {
+   "genes": 2130,
+   "spearman": 0.675
+  },
+  "train": {
+   "genes": 12525,
+   "spearman": 0.677
+  },
+  "valid": {
+   "genes": 2350,
+   "spearman": 0.659
+  }
+ }
+}

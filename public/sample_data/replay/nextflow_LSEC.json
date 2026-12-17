@@ -1,0 +1,242 @@
+{
+ "cell": "LSEC",
+ "started": "2026-11-13 00:24:35.393000",
+ "tasks": [
+  {
+   "name": "PREPROCESS:split_snpAnnot (pre-processing)",
+   "status": "COMPLETED",
+   "start": 0.0,
+   "seconds": 4.6,
+   "peak_rss": "13.5 MB"
+  },
+  {
+   "name": "PREPROCESS:parse_geneAnnot (pre-processing)",
+   "status": "COMPLETED",
+   "start": 0.0,
+   "seconds": 6.3,
+   "peak_rss": "13.2 MB"
+  },
+  {
+   "name": "PREPROCESS:transpose_geneExpr (pre-processing)",
+   "status": "COMPLETED",
+   "start": 0.0,
+   "seconds": 50.6,
+   "peak_rss": "1 GB"
+  },
+  {
+   "name": "PREPROCESS:split_genotype (pre-processing)",
+   "status": "COMPLETED",
+   "start": 0.0,
+   "seconds": 180.0,
+   "peak_rss": "365.8 MB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 179.9,
+   "seconds": 2164.0,
+   "peak_rss": "2.1 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 179.9,
+   "seconds": 4084.0,
+   "peak_rss": "6.7 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 179.9,
+   "seconds": 6531.0,
+   "peak_rss": "4.4 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 4264.4,
+   "seconds": 5377.0,
+   "peak_rss": "4.7 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 179.9,
+   "seconds": 11431.0,
+   "peak_rss": "8.5 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 179.9,
+   "seconds": 12487.0,
+   "peak_rss": "8 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 180.0,
+   "seconds": 12528.0,
+   "peak_rss": "8 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 6711.0,
+   "seconds": 8280.0,
+   "peak_rss": "8.1 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 2344.5,
+   "seconds": 13506.0,
+   "peak_rss": "4.4 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 14991.3,
+   "seconds": 2682.0,
+   "peak_rss": "4.3 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 180.0,
+   "seconds": 17572.0,
+   "peak_rss": "13.1 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 9641.6,
+   "seconds": 9302.0,
+   "peak_rss": "8 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 12707.7,
+   "seconds": 7122.0,
+   "peak_rss": "4 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 12666.9,
+   "seconds": 10138.0,
+   "peak_rss": "4.1 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 17752.3,
+   "seconds": 5402.0,
+   "peak_rss": "4.3 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 15850.8,
+   "seconds": 8300.0,
+   "peak_rss": "6.8 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 23154.9,
+   "seconds": 3891.0,
+   "peak_rss": "2.4 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 11611.2,
+   "seconds": 16487.0,
+   "peak_rss": "8 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 19829.8,
+   "seconds": 11523.0,
+   "peak_rss": "13.6 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 18944.1,
+   "seconds": 15794.0,
+   "peak_rss": "13.6 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 22804.9,
+   "seconds": 17350.0,
+   "peak_rss": "13.6 GB"
+  },
+  {
+   "name": "TRAIN_MODEL:model_training_wo_covs (model training)",
+   "status": "COMPLETED",
+   "start": 17673.4,
+   "seconds": 24225.0,
+   "peak_rss": "13.6 GB"
+  },
+  {
+   "name": "CREATE_DB:collectChrom_summaries (database)",
+   "status": "COMPLETED",
+   "start": 41898.8,
+   "seconds": 0.7,
+   "peak_rss": "43.1 MB"
+  },
+  {
+   "name": "CREATE_DB:collectModel_summaries (database)",
+   "status": "COMPLETED",
+   "start": 41898.8,
+   "seconds": 6.0,
+   "peak_rss": "114.6 MB"
+  },
+  {
+   "name": "CREATE_DB:collectWeight_summaries (database)",
+   "status": "COMPLETED",
+   "start": 41898.8,
+   "seconds": 23.4,
+   "peak_rss": "485.2 MB"
+  },
+  {
+   "name": "CREATE_DB:make_database (database)",
+   "status": "COMPLETED",
+   "start": 41922.4,
+   "seconds": 16.1,
+   "peak_rss": "538.5 MB"
+  },
+  {
+   "name": "CREATE_DB:filter_database (database)",
+   "status": "COMPLETED",
+   "start": 41938.6,
+   "seconds": 11.2,
+   "peak_rss": "457.9 MB"
+  },
+  {
+   "name": "CREATE_DB:collectModel_covariances (database)",
+   "status": "COMPLETED",
+   "start": 41898.9,
+   "seconds": 668.0,
+   "peak_rss": "12.1 GB"
+  },
+  {
+   "name": "CREATE_DB:filter_cov (database)",
+   "status": "COMPLETED",
+   "start": 42567.0,
+   "seconds": 559.0,
+   "peak_rss": "9.3 GB"
+  }
+ ],
+ "genes_predicted": 19563,
+ "individuals": 448,
+ "genes_in_filtered_db": 18555,
+ "weights_in_filtered_db": 1936606,
+ "wall_seconds": 43126.0
+}

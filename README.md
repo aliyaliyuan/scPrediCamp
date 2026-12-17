@@ -38,12 +38,20 @@ CDN; set `VITE_PYODIDE_BASE` at build time to use another copy).
 | `src/LiveLesson.jsx` | shared lesson layout: reading pane, editable Python, output, results table, checkpoint |
 | `src/lessons/Lesson2.jsx` | Pseudobulk your single-cell data (atlas sample CSV) |
 | `src/lessons/Lesson3.jsx` | Add epigenomic features (opens a Geuvadis `.h5` in the browser) |
+| `src/lessons/Lesson4.jsx` | Train ctPred: replay of a recorded training run, then a trained liver model run in the browser |
+| `src/lessons/Lesson5.jsx` | Turn predictions into TWAS models: replay of the Nextflow run, `predict_h5.py` in the browser, the model `.db` |
+| `src/Replay.jsx` | replay players for recorded runs (training curve, Nextflow timeline) |
 | `src/lessons/Lesson6.jsx` | Run S-PrediXcan for one protein and one cell type |
 | `src/lessons/Lesson7.jsx` | Combine and filter results (port of `02format_output.R`) |
 | `src/lessons/Lesson8.jsx` | Label cis and trans associations (port of `03mapping.R`) |
+| `src/lessons/Lesson9.jsx` | Look at a locus: regional plot of GWAS SNPs and S-PrediXcan genes |
 | `src/pyodide.js` | loads Python, numpy, pandas and sqlite3 in the browser |
 | `public/py/preprocess_lite.py` | pseudobulk, reading Enformer `.h5` features, ctPred training table (lessons 2 and 3) |
 | `public/scripts/pseudobulk_from_h5ad.py` | full-scale script: `.h5ad` atlas to one donor-by-gene table per cell type |
+| `public/py/ctpred_lite.py` | the trained ctPred network run with numpy (lessons 4 and 5) |
+| `public/sample_data/ctpred/` | trained ATLAS ctPred weights exported to `.npz` (`scripts/export_ctpred_weights.py`) |
+| `public/sample_data/replay/` | recorded runs for lessons 4 and 5 (`scripts/record_ctpred_training.py`, `evaluate_ctpred_reference.py`, `export_nextflow_trace.py`) |
+| `public/scripts/ctPred.py`, `predict_h5.py`, `run_batches.sh` | scripts shown in lessons 4 and 5 |
 | `public/py/spredixcan_lite.py` | S-PrediXcan association in ~60 lines of pandas (lesson 6) |
 | `public/py/postprocess_lite.py` | combine/filter, cis/trans labels and per-cell-type BH FDR (lessons 7 and 8) |
 | `scripts/verify_pipeline.sh` | runs the real pipeline on the sample data and checks every lesson against it |
