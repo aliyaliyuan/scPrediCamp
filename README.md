@@ -2,7 +2,7 @@
 
 **Open the course:** https://aliyaliyuan.github.io/scPrediCamp/
 
-An interactive, in-browser course on **scPrediXcan**, the cell-type-specific TWAS framework
+An interactive, in-browser course on **scPrediXcan** (Zhou et al) , the cell-type-specific TWAS framework
 (Zhou et al. 2025, Cell Genomics, https://doi.org/10.1016/j.xgen.2025.100875). It walks from
 single-cell RNA-seq to cell-type expression models to gene-level associations with GWAS
 summary statistics, using liver cell types and UK Biobank plasma-protein GWAS as the example.
